@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{array,tabularx,booktabs,amsmath}
+\usepackage{lmodern}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{15pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Ingeniería de Requerimientos (ISR-401)}
+\fancyhead[R]{\small EV-PRAC-02}
+\fancyfoot[C]{\thepage\ de 3}
+\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+\begin{center}
+{\large\bfseries Universidad Técnica Estatal de Quevedo}\\
+Facultad de Ciencias de la Computación\\
+Carrera de Ingeniería de Software\\[12pt]
+{\LARGE\bfseries EV-PRAC-02 -- SUM}
+\end{center}
+\textbf{Nombre:} Anderson Jeampiere Naranjo Flores\\
+\textbf{Curso:} 4to Software ``A'' \hfill \textbf{Asig:} Ing. Requerimientos
+
+\section*{T1. Clasificación}
+\begin{tabularx}{\linewidth}{@{}P{0.9cm}P{5.0cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Clasificación} & \textbf{Justificación}\\\midrule
+R01 & Funcional & Registra socio, litros y hora durante la ruta.\\
+R02 & De dominio & La norma sanitaria obliga a rechazar leche fuera del rango de acidez.\\
+R04 & No funcional: compatibilidad / interoperabilidad & Intercambia datos de socios con el sistema contable por servicio web.\\
+R03 & No funcional: eficiencia de desempeño / comportamiento temporal & Exige menos de 30 s en el 95\% de registros con cuatro recolectores.\\
+R05 & No funcional: capacidad de interacción / aprendizaje & Un recolector nuevo debe registrar en menos de 2 min con ayuda en pantalla.\\
+R06 & No funcional: seguridad / confidencialidad & Cifra los datos de pago y restringe su consulta al contador, por ley.\\
+R07 & No funcional: fiabilidad / tolerancia a fallos & Mantiene el registro sin señal hasta 6 h y sincroniza al regresar.\\
+R08 & Restricción tecnológica & Obliga a utilizar una aplicación web y el servidor existente.\\
+R09 & De proceso & Limita la entrega al 30/04/2027 (antes de esa fecha) y a USD 10 000.\\
+R10 & No requisito & Describe el proceso manual actual, no una necesidad futura.\\
+R11 & Funcional & Calcula la liquidación quincenal: litros por precio menos descuento.\\
+R12 & Funcional & Notifica al gerente una caída de 30\% respecto al promedio de 4 semanas.\\
+R13 & Funcional & Permite consultar entregas y próximo pago; impone además tecnología nativa.\\
+\bottomrule
+\end{tabularx}
+
+\newpage
+\section*{T2. MoSCoW}
+\begin{tabularx}{\linewidth}{@{}P{2.05cm}P{4.4cm}Y@{}}
+\toprule
+\textbf{Categoría} & \textbf{Códigos} & \textbf{Justificación}\\\midrule
+Must & R01, R02, R03, R06, R07, R11 & Registro y pago esenciales; norma y ley obligatorias, hasta 150 entregas por ruta y falta de señal.\\
+Should & R04 & Evita duplicar los datos de socios; se puede iniciar con una lista validada temporal.\\
+Could & R05, R12 & Ayudan al aprendizaje y al seguimiento, pero no impiden recoger ni pagar.\\
+Won't & R13 & La app nativa excede capacidad, plazo y presupuesto; se aplaza.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{No priorizados:} R08, R09, R10.
+
+\textbf{Capacidad:} 6 Must / 10 priorizados $\times$ 100 = 60\%. R02 se incluye por su implementación obligatoria en el producto.
+
+\section*{T3. Votación ponderada}
+$P=0{,}4G+0{,}3R+0{,}2Q+0{,}1S$.
+
+\begin{tabularx}{\linewidth}{@{}c l Y c@{}}
+\toprule
+\textbf{Orden} & \textbf{ID} & \textbf{Operación completa} & \textbf{Puntaje}\\\midrule
+1 & R01 & $0{,}4\times5+0{,}3\times5+0{,}2\times4+0{,}1\times3$ & 4,6\\
+2 & R07 & $0{,}4\times4+0{,}3\times5+0{,}2\times3+0{,}1\times1$ & 3,8\\
+3 & R11 & $0{,}4\times5+0{,}3\times3+0{,}2\times3+0{,}1\times2$ & 3,7\\
+4 & R06 & $0{,}4\times4+0{,}3\times2+0{,}2\times5+0{,}1\times4$ & 3,6\\
+5 & R03 & $0{,}4\times3+0{,}3\times5+0{,}2\times2+0{,}1\times4$ & 3,5\\
+6 & R12 & $0{,}4\times3+0{,}3\times4+0{,}2\times4+0{,}1\times2$ & 3,4\\
+7 & R02 & $0{,}4\times3+0{,}3\times2+0{,}2\times5+0{,}1\times3$ & 3,1\\
+8 & R05 & $0{,}4\times2+0{,}3\times4+0{,}2\times2+0{,}1\times3$ & 2,7\\
+9 & R13 & $0{,}4\times5+0{,}3\times1+0{,}2\times1+0{,}1\times1$ & 2,6\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Diferencias:} 1. R02 queda debajo de R12, pero R02 es Must por la norma sanitaria y R12 es Could. 2. R01 y R06 tienen valores diferentes, pero ambos son Must, el primero permite registrar y el segundo es obligatorio por ley. R04 es Should aunque no tiene votos en la tabla 3.
+
+\newpage
+\section*{T4. Conflictos y negociación}
+\textbf{Conflicto 1: R02 y R03}
+
+\begin{tabularx}{\linewidth}{@{}P{4.0cm}Y@{}}
+\toprule
+\textbf{Aspecto} & \textbf{Respuesta}\\\midrule
+Interesados y posiciones & R: medir acidez retrasa la ruta de hasta 150 entregas. Q: exige rechazar y registrar la acidez fuera de rango.\\
+Tipo & De intereses: rapidez frente al control sanitario.\\
+Resolución & Win-win: agilizar el formulario y acordar con Q el punto de medición permitido por la norma, sin omitir el control. R acepta registrar la acidez y gana rapidez, Q flexibiliza el flujo si la norma lo permite y conserva el control de evidencia.\\
+Cambio MoSCoW & R02 y R03 siguen Must. R05 pasa de Could a Should para apoyar el registro rápido con ayuda en pantalla.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Conflicto 2: R13 frente a R08 y R09}
+
+\begin{tabularx}{\linewidth}{@{}P{4.0cm}Y@{}}
+\toprule
+\textbf{Aspecto} & \textbf{Respuesta}\\\midrule
+Interesados y posiciones & G: quiere la app móvil en esta versión por las consultas diarias. S: solo mantiene aplicaciones web; dos plataformas nativas exceden el plazo y presupuesto.\\
+Tipo & Estructural: recursos, tecnología y tiempos limitados.\\
+Resolución & Priorización: aplazar la app nativa y asegurar R11. El contador atiende las consultas con la liquidación, una futura consulta web requerirá autorización de acceso conforme a R06.\\
+Cambio MoSCoW & R13 se mantiene Won't en esta versión. R11 sigue Must y R08/R09 continúan como límites.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Resultado del acuerdo:} Must = 6/10 (60\%); Should = R04, R05; Could = R12; Won't = R13.
+
+\vfill
+\section*{Declaración de uso de IA}
+{\small Se utilizó ChatGPT (GPT-6.2) como apoyo para la evaluación en la transcripción y la elaboración del formato LaTeX para su publicación en el repositorio.}
+\end{document}
