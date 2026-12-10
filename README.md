@@ -5,7 +5,7 @@ Repositorio personal de **Anderson Jeampiere Naranjo Flores**, estudiante de Ing
 **Docente:** PhD. Gleiston Cicerón Guerrero Ulloa  
 **Nivel y paralelo:** Cuarto nivel, Software A
 
-En este repositorio se publicarán las **tareas individuales de Ingeniería de Requerimientos**, incluidas las actividades formativas. Cada actividad tendrá su propia carpeta con el informe en PDF, los archivos fuente y los recursos necesarios para compilarlo.
+En este repositorio se publicarán las **tareas individuales de Ingeniería de Requerimientos**, incluidas las actividades formativas y evaluaciones. Cada actividad tendrá su propia carpeta con el informe en PDF, los archivos fuente y los recursos necesarios para compilarlo.
 
 ## Actividades
 
@@ -17,6 +17,9 @@ En este repositorio se publicarán las **tareas individuales de Ingeniería de R
 
 3. **[EV-PRAC-01 — Evaluación práctica de la Unidad I, caso FRÍOVAC](./EV-PRAC-01/)**  
    Digitalización de los apartados T1(a), T1(b) y T2(a) de la prueba escrita. El anexo incluye las dos fotografías de las hojas de respuesta. [Descargar el PDF](./EV-PRAC-01/main.pdf?raw=true).
+
+4. **[EV-PRAC-02 — Evaluación parcial de las unidades I y II](./EV-PRAC-02/)**  
+   Evaluación práctica sobre el sistema de recolección de leche de la Asociación de Ganaderos «El Progreso». Incluye la clasificación de requisitos, priorización mediante MoSCoW, votación ponderada y resolución de conflictos. Se adjuntan las tres fotografías de la prueba escrita y su transcripción en LaTeX. [Descargar el PDF](./EV-PRAC-02/main.pdf?raw=true).
 
 ## Estructura del repositorio
 
@@ -38,12 +41,20 @@ En este repositorio se publicarán las **tareas individuales de Ingeniería de R
 │       ├── F01.png
 │       ├── F02.png
 │       └── F03.png
-└── EV-PRAC-01/
+├── EV-PRAC-01/
+│   ├── main.tex
+│   ├── main.pdf
+│   └── evidencias/
+│       ├── hoja-01.jpg
+│       └── hoja-02.jpg
+└── EV-PRAC-02/
+    ├── README.md
     ├── main.tex
     ├── main.pdf
     └── evidencias/
         ├── hoja-01.jpg
-        └── hoja-02.jpg
+        ├── hoja-02.jpg
+        └── hoja-03.jpg
 ```
 
 ## Compilación
@@ -78,6 +89,22 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 El resultado es `EV-PRAC-01/main.pdf`, con una fotografía por página al final del documento.
 
+### EV-PRAC-02
+
+El archivo principal es `EV-PRAC-02/main.tex`. Requiere **pdfLaTeX** y una distribución TeX Live o MiKTeX con los paquetes `fontenc`, `inputenc`, `babel`, `geometry`, `array`, `tabularx`, `booktabs`, `amsmath`, `lmodern`, `fancyhdr` y `microtype`.
+
+Desde la raíz del repositorio, ejecuta:
+
+```bash
+cd EV-PRAC-02
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+```
+
+El resultado es `EV-PRAC-02/main.pdf`. Las tres fotografías de la evaluación se encuentran en la carpeta `evidencias/`.
+
+Las instrucciones adicionales se encuentran en el [README de la evaluación](./EV-PRAC-02/README.md).
+
 ## Entrega en el SGA
 
 El informe y sus fuentes se publican en este repositorio. Para cada actividad, al SGA se sube únicamente la **portada informativa de una página**, con la URL completa del repositorio en una sola línea.
@@ -86,4 +113,6 @@ El informe y sus fuentes se publican en este repositorio. Para cada actividad, a
 
 Las capturas de Instagram documentan las pantallas observadas. Los umbrales de calidad son propuestas de aceptación y las pruebas se registran cuando se ejecutan. El contraste de la formativa se basa en un fragmento del trabajo de un compañero.
 
-En los informes se declara el uso de ChatGPT como apoyo para organizar el contenido, revisar los requisitos y preparar los archivos LaTeX.
+Las fotografías de las evaluaciones prácticas se conservan en las carpetas de evidencias correspondientes.
+
+En los informes se declara el uso de ChatGPT como herramienta de apoyo. El alcance de su utilización se documenta en cada actividad.
