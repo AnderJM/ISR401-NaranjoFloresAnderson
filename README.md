@@ -21,6 +21,9 @@ En este repositorio se publicarán las **tareas individuales de Ingeniería de R
 4. **[EV-PRAC-02 — Evaluación parcial de las unidades I y II](./EV-PRAC-02/)**  
    Evaluación práctica sobre el sistema de recolección de leche de la Asociación de Ganaderos «El Progreso». Incluye la clasificación de requisitos, priorización mediante MoSCoW, votación ponderada y resolución de conflictos. Se adjuntan las tres fotografías de la prueba escrita y su transcripción en LaTeX. [Descargar el PDF](./EV-PRAC-02/main.pdf?raw=true).
 
+5. **[TA-TAR-02 — Priorización de requisitos con MoSCoW, Kano y votación ponderada](./TA-TAR-02/) (avance)**  
+   Dominio 20: tienda de abarrotes con fiado, proveedores y caja. Incluye un catálogo de 20 requisitos con priorización MoSCoW (Must = 43/79 puntos de esfuerzo, 54,43 %), los resultados de la encuesta Kano (cinco respuestas completas) y de la votación ponderada, y la comparación de prioridades mediante la correlación de Spearman (ρ ≈ 0,250335). Solo uno de los tres registros de votación suma 100 puntos, por lo que el ranking y la correlación son exploratorios y se basan en una normalización proporcional; los CSV originales se conservan sin cambios. El análisis, la propuesta final y las conclusiones están pendientes. [Descargar el PDF](./TA-TAR-02/main.pdf?raw=true).
+
 ## Estructura del repositorio
 
 ```text
@@ -47,14 +50,33 @@ En este repositorio se publicarán las **tareas individuales de Ingeniería de R
 │   └── evidencias/
 │       ├── hoja-01.jpg
 │       └── hoja-02.jpg
-└── EV-PRAC-02/
+├── EV-PRAC-02/
+│   ├── README.md
+│   ├── main.tex
+│   ├── main.pdf
+│   └── evidencias/
+│       ├── hoja-01.jpg
+│       ├── hoja-02.jpg
+│       └── hoja-03.jpg
+└── TA-TAR-02/
     ├── README.md
+    ├── INSTRUMENTOS.md
     ├── main.tex
     ├── main.pdf
+    ├── referencias.bib
+    ├── scripts/
+    │   └── calcular.py
+    ├── datos/
+    │   ├── requisitos.csv, requisitos.tex
+    │   ├── kano_original.csv, respuestas_kano.csv, caracteristicas_kano.csv
+    │   ├── votaciones_originales.csv, votaciones.csv, control_votaciones.csv
+    │   ├── votaciones_normalizadas.csv, control_normalizacion.csv
+    │   ├── resultados_kano.csv, resultados_votacion_exploratoria.csv
+    │   ├── spearman_exploratorio.csv, coeficiente_exploratorio.csv
+    │   ├── resultados_normalizados.tex
+    │   └── registro_participantes.csv
     └── evidencias/
-        ├── hoja-01.jpg
-        ├── hoja-02.jpg
-        └── hoja-03.jpg
+        └── MANIFIESTO.md
 ```
 
 ## Compilación
@@ -105,6 +127,28 @@ El resultado es `EV-PRAC-02/main.pdf`. Las tres fotografías de la evaluación s
 
 Las instrucciones adicionales se encuentran en el [README de la evaluación](./EV-PRAC-02/README.md).
 
+### TA-TAR-02
+
+Los resultados se calculan con **Python 3.10+** (solo biblioteca estándar). El script lee los CSV de `datos/`, valida las respuestas y regenera los archivos de resultados sin modificar los originales:
+
+```bash
+cd TA-TAR-02
+python scripts/calcular.py
+```
+
+La salida esperada es `Must: 43/79 = 54.43%` y `Spearman exploratorio: 0.2503352...`.
+
+El informe requiere **XeLaTeX**, la fuente **Latin Modern Roman** y los paquetes `fontspec`, `babel`, `geometry`, `longtable`, `array`, `booktabs`, `amsmath` y `hyperref`. La bibliografía está incluida en `main.tex`, por lo que no se necesita BibTeX:
+
+```bash
+cd TA-TAR-02
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+xelatex -interaction=nonstopmode -halt-on-error main.tex
+```
+
+Las limitaciones de los datos se describen en el [README de la tarea](./TA-TAR-02/README.md) y en el [manifiesto de evidencias](./TA-TAR-02/evidencias/MANIFIESTO.md).
+
 ## Entrega en el SGA
 
 El informe y sus fuentes se publican en este repositorio. Para cada actividad, al SGA se sube únicamente la **portada informativa de una página**, con la URL completa del repositorio en una sola línea.
@@ -114,5 +158,7 @@ El informe y sus fuentes se publican en este repositorio. Para cada actividad, a
 Las capturas de Instagram documentan las pantallas observadas. Los umbrales de calidad son propuestas de aceptación y las pruebas se registran cuando se ejecutan. El contraste de la formativa se basa en un fragmento del trabajo de un compañero.
 
 Las fotografías de las evaluaciones prácticas se conservan en las carpetas de evidencias correspondientes.
+
+En TA-TAR-02, los participantes se identifican con códigos (P01–P06) y no se publican datos personales ni las exportaciones XLSX. Las respuestas originales se conservan; cualquier transformación se guarda en archivos derivados.
 
 En los informes se declara el uso de ChatGPT como herramienta de apoyo. El alcance de su utilización se documenta en cada actividad.
