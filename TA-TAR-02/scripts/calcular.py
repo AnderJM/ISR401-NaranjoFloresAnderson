@@ -44,3 +44,21 @@ with (D/'resultados_votacion.tex').open('w',encoding='utf-8') as f:
 with (D/'coeficiente_spearman.tex').open('w',encoding='utf-8') as f: f.write(f'{rho:.4f}'.replace('.','{,}'))
 print(f'Spearman (n={n}): {rho:.6f}')
 print('Votaciones válidas:',', '.join(x['participante'] for x in v),'| puntos totales:',sum(puntos))
+# Alcance de la primera versión según las decisiones del estudiante (alcance_v1.csv).
+# Se conserva la categoría MoSCoW original para mantener la trazabilidad.
+alc={x['id']:x['decision'] for x in read('alcance_v1.csv')}
+assert sorted(alc)==sorted(ids) and set(alc.values())<={'incluido','aplazado','pendiente'}
+assert all(alc[x['id']]=='incluido' for x in r if x['categoria_provisional']=='M'),'Todo Must debe estar incluido'
+etiqueta={'incluido':'Incluido','aplazado':'Aplazado','pendiente':'Pendiente de decisión'}
+esf={x['id']:int(x['esfuerzo']) for x in r}; kano={x[0]:x[-1] for x in out}
+suma={d:sum(esf[i] for i in ids if alc[i]==d) for d in etiqueta}; assert sum(suma.values())==e
+pct=lambda z:f'{100*z/e:.2f}'.replace('.',',')
+usados=[d for d in etiqueta if d in alc.values()]  # solo los grupos con requisitos
+with (D/'alcance_v1.tex').open('w',encoding='utf-8') as f:
+ for d in usados:
+  for j,i in enumerate(ids):
+   if alc[i]==d: f.write(f'{i} & {r[j]["categoria_provisional"]} & {kano.get(i,"--")} & {num(rv[j])} & {esf[i]} & {etiqueta[d]} '+chr(92)*2+'\n')
+  f.write(chr(92)+'midrule\n')
+ B=chr(92)
+ for d in usados: f.write(f'{B}multicolumn{{4}}{{l}}{{Esfuerzo {etiqueta[d].lower()}}} & {suma[d]} & {pct(suma[d])}{B},{B}% '+B*2+'\n')
+print('Alcance v1:',', '.join(f'{d} {sum(alc[i]==d for i in ids)} requisitos, esfuerzo {suma[d]}/{e} = {pct(suma[d])} %' for d in usados))

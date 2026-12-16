@@ -88,7 +88,17 @@ Respecto a las deudas con proveedores (RF-08), considero que este requisito debe
 
 El resultado de la correlación de Spearman fue de $\input{datos/coeficiente_spearman.tex}$. Considero conveniente utilizar las tres técnicas en conjunto, ya que cada una permite conocer diferentes aspectos de los requisitos. De esta manera, se pueden tomar mejores decisiones considerando tanto las necesidades de los usuarios como las del negocio.
 \section{Propuesta de primera versión}
-\pend{Decidir la lista final ordenada, justificar dependencias, esfuerzo y exclusiones. Considerar el registro de clientes y productos como dependencias de las ventas, y los proveedores como dependencia de compras y saldos. No tratar la clasificación de la votación como una decisión validada.}
+Para la primera versión del sistema, considero necesario mantener todos los requisitos clasificados como Must (Tabla~\ref{tab:alcance}), debido a que son indispensables para su funcionamiento. Eliminar alguno de ellos podría afectar al sistema o dejar necesidades importantes del negocio sin resolver.
+
+Además, se considera necesario incluir el registro de proveedores, las compras, la consulta de deudas con proveedores y la actualización del inventario (RF-06, RF-07, RF-08 y RF-10). Estas funcionalidades se relacionan entre sí y permiten llevar un mejor control de los productos, las compras realizadas, las deudas y la mercancía disponible en la tienda.
+
+También considero importante incluir los requisitos RC-01 y RC-02 en la primera versión, debido a que el sistema debe responder rápidamente a las consultas y estar disponible durante las horas de trabajo, evitando retrasos o inconvenientes al momento de atender a los clientes.
+
+Los reportes diarios, la evaluación de la facilidad de uso mediante pruebas y la capacidad de almacenar 100\,000 registros de ventas (RF-12, RC-06 y RC-08) pueden incorporarse o mejorarse en futuras versiones, según las necesidades y el crecimiento del negocio. Sin embargo, desde la primera versión, el sistema debería ser fácil de utilizar.
+\begin{center}\captionof{table}{Alcance de la primera versión con la categoría MoSCoW original}\label{tab:alcance}
+\begin{tabular}{lccrrl}\toprule ID & MoSCoW & Kano & Rango V & Esf. & Decisión\\\midrule
+\tabladatos{datos/alcance_v1.tex}
+\bottomrule\end{tabular}\end{center}
 \section{Conclusiones}
 \pend{Redactar conclusiones propias, revisar la interpretación de las discrepancias y reconocer que dos registros no cumplen la consigna original, la muestra es reducida y los perfiles de Kano son clientes habituales.}
 \section{Declaración de uso de inteligencia artificial}
