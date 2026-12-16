@@ -1,0 +1,9 @@
+id,caracteristica
+RF-03,Registrar ventas fiadas asociadas al cliente y aumentar su saldo pendiente.
+RF-04,Consultar el saldo pendiente y movimientos de cada cliente.
+RF-05,Registrar abonos y descontarlos del saldo pendiente.
+RF-07,"Registrar compras con proveedor, productos, cantidades, costo y modalidad de pago."
+RF-08,Consultar saldos pendientes por proveedor.
+RF-10,Actualizar existencias al confirmar compras y ventas.
+RF-11,"Registrar apertura y cierre de caja con monto inicial, saldo esperado y monto contado."
+RF-12,Generar reporte diario de ingresos y egresos registrados.
