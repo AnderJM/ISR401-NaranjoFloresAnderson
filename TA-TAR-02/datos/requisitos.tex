@@ -1,0 +1,20 @@
+RF-01 & Registrar clientes con identificador único. & M & 3 & Identifica al titular del fiado. \\ \hline
+RF-02 & Registrar cada venta al contado con fecha, productos, cantidades y total. & M & 5 & Sustenta los ingresos de caja. \\ \hline
+RF-03 & Registrar ventas fiadas asociadas al cliente y aumentar su saldo pendiente. & M & 5 & Es el proceso central de crédito. \\ \hline
+RF-04 & Consultar el saldo pendiente y movimientos de cada cliente. & M & 3 & Permite verificar deudas. \\ \hline
+RF-05 & Registrar abonos y descontarlos del saldo pendiente. & M & 4 & Evita saldos desactualizados. \\ \hline
+RF-06 & Registrar proveedores con identificador y nombre comercial. & S & 3 & Facilita identificar compras. \\ \hline
+RF-07 & Registrar compras con proveedor, productos, cantidades, costo y modalidad de pago. & S & 5 & Permite controlar abastecimiento. \\ \hline
+RF-08 & Consultar saldos pendientes por proveedor. & S & 4 & Facilita planificar pagos. \\ \hline
+RF-09 & Registrar productos con código único, nombre y precio de venta. & M & 3 & Es necesario para registrar ventas. \\ \hline
+RF-10 & Actualizar existencias al confirmar compras y ventas. & S & 5 & Reduce diferencias de inventario. \\ \hline
+RF-11 & Registrar apertura y cierre de caja con monto inicial, saldo esperado y monto contado. & M & 5 & Permite conciliar efectivo. \\ \hline
+RF-12 & Generar reporte diario de ingresos y egresos registrados. & C & 3 & Puede revisarse manualmente al inicio. \\ \hline
+RC-01 & Responder consultas de saldo en máximo 2 segundos en el 95 \% de 100 consultas, con 1000 clientes registrados. & S & 3 & Reduce esperas en atención. \\ \hline
+RC-02 & Mantener disponibilidad de al menos 99 \% durante el horario comercial acordado, medida mensualmente. & S & 5 & Reduce interrupciones. \\ \hline
+RC-03 & Bloquear el acceso durante 15 minutos tras 5 intentos fallidos consecutivos por cuenta. & M & 3 & Protege datos de acceso. \\ \hline
+RC-04 & Generar una copia de seguridad automática cada 24 horas. & M & 3 & Reduce pérdida de datos. \\ \hline
+RC-05 & Restaurar una copia de seguridad en un máximo de 60 minutos en una prueba de recuperación. & M & 4 & Permite recuperar la operación. \\ \hline
+RC-06 & Permitir que al menos 4 de 5 usuarios nuevos registren una venta de 3 productos en menos de 2 minutos sin ayuda tras 10 minutos de inducción. & C & 3 & Mejora aprendizaje. \\ \hline
+RC-07 & Revertir el 100 \% de las escrituras parciales en 20 pruebas de interrupción de una venta. & M & 5 & Evita inconsistencias monetarias. \\ \hline
+RC-08 & Conservar al menos 100000 registros de venta sin pérdida de datos en una prueba de carga. & W & 5 & Capacidad ampliada aplazable. \\ \hline
