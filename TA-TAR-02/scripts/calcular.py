@@ -28,8 +28,19 @@ for x,c in zip(v,validos):
  vals=[int(x[i]) for i in ids]; assert min(vals)>=0 and sum(vals)==100 and vals==[int(orig[c['registro']][i]) for i in ids],x['participante']
 puntos=[sum(int(x[i]) for x in v) for i in ids]; assert sum(puntos)==100*len(v)
 rv=ranks(puntos); orden=sorted(range(len(ids)),key=lambda j:(rv[j],j))
+# Spearman: rangos promedio en empates (M>S>C>W; más puntos = rango 1) y
+# correlación de Pearson entre ambos rangos.
+rm=ranks([{'M':4,'S':3,'C':2,'W':1}[x['categoria_provisional']] for x in r])
+rho=statistics.correlation(rm,rv)
+# Comprobación con la fórmula de Pearson escrita explícitamente.
+n=len(ids); mm=sum(rm)/n; mv=sum(rv)/n
+rho2=sum((a-mm)*(b-mv) for a,b in zip(rm,rv))/math.sqrt(sum((a-mm)**2 for a in rm)*sum((b-mv)**2 for b in rv))
+assert abs(rho-rho2)<1e-12
 num=lambda z:f'{z:g}'.replace('.',',')
-write('resultados_votacion.csv',['id','moscow','puntos','rango_votacion'],[[ids[j],r[j]['categoria_provisional'],puntos[j],rv[j]] for j in orden])
+write('resultados_votacion.csv',['id','moscow','puntos','rango_moscow','rango_votacion'],[[ids[j],r[j]['categoria_provisional'],puntos[j],rm[j],rv[j]] for j in orden])
+write('coeficiente_spearman.csv',['n','rho'],[[n,f'{rho:.6f}']])
 with (D/'resultados_votacion.tex').open('w',encoding='utf-8') as f:
- for j in orden: f.write(f'{ids[j]} & {r[j]["categoria_provisional"]} & {puntos[j]} & {num(rv[j])} '+chr(92)*2+'\n')
+ for j in orden: f.write(f'{ids[j]} & {r[j]["categoria_provisional"]} & {puntos[j]} & {num(rm[j])} & {num(rv[j])} '+chr(92)*2+'\n')
+with (D/'coeficiente_spearman.tex').open('w',encoding='utf-8') as f: f.write(f'{rho:.4f}'.replace('.','{,}'))
+print(f'Spearman (n={n}): {rho:.6f}')
 print('Votaciones válidas:',', '.join(x['participante'] for x in v),'| puntos totales:',sum(puntos))
