@@ -1,10 +1,11 @@
 % !TeX program = xelatex
 \documentclass[11pt,a4paper]{article}
 \usepackage{fontspec}\IfFontExistsTF{Latin Modern Roman}{\setmainfont{Latin Modern Roman}}{\setmainfont{Liberation Serif}}
-\usepackage[spanish]{babel}
+\usepackage[spanish,es-tabla]{babel}
 \usepackage[margin=2.3cm]{geometry}
-\usepackage{longtable,array,booktabs,amsmath}
+\usepackage{longtable,array,booktabs,amsmath,caption}
 \usepackage[hidelinks]{hyperref}
+\captionsetup{hypcap=false}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \newcommand{\pend}[1]{\textbf{Pendiente:} #1}
 \makeatletter\newcommand{\tabladatos}[1]{\@@input #1 }\makeatother % \input primitivo: admite \bottomrule tras el archivo
@@ -41,15 +42,18 @@ La votación ponderada permite que los participantes distribuyan una cantidad li
 Un resultado negativo indica que los órdenes de prioridad tienden a presentar una relación inversa~\cite{zar2014}. Algunos requisitos que consideramos importantes mediante MoSCoW pudieron recibir una menor cantidad de puntos en la votación y viceversa.
 \section{Catálogo y priorización MoSCoW}
 La tabla contiene propuestas iniciales, no decisiones validadas. Las unidades de esfuerzo son relativas; se deben revisar con el alcance y justificar la escala. M: Must, S: Should, C: Could, W: Won't en esta versión.
-{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{1.25cm}|>{\raggedright\arraybackslash}p{6.1cm}|c|c|>{\raggedright\arraybackslash}p{4.2cm}|}\hline
-ID & El sistema deberá (propuesta) & Cat. & Esf. & Justificación provisional \\ \hline\endhead
+{\small\begin{longtable}{|>{\raggedright\arraybackslash}p{1.25cm}|>{\raggedright\arraybackslash}p{6.1cm}|c|c|>{\raggedright\arraybackslash}p{4.2cm}|}
+\caption{Catálogo de requisitos y priorización MoSCoW}\label{tab:requisitos}\\ \hline
+ID & El sistema deberá (propuesta) & Cat. & Esf. & Justificación provisional \\ \hline\endfirsthead
+\hline ID & El sistema deberá (propuesta) & Cat. & Esf. & Justificación provisional \\ \hline\endhead
 \input{datos/requisitos.tex}
 \end{longtable}}
 El esfuerzo provisional Must es de 43 puntos sobre 79, equivalente al 54,43\,\%. \pend{Validar los requisitos y justificar personalmente la escala de esfuerzo y las prioridades.}
 \[P_M=100\frac{\sum_{i\in M}e_i}{\sum_{i=1}^{20}e_i}\leq 60\%\]
 \section{Aplicación de Kano}
 Datos exportados el 15 de diciembre: cinco respuestas completas, 40 parejas funcional/disfuncional. Los cinco registros declaran el perfil de cliente habitual. Se conservan las respuestas originales y la codificación de 1 a 5 en los CSV. La clasificación se obtuvo mediante la matriz Kano y la categoría de mayor frecuencia; no se observan empates en la moda.
-\begin{center}\begin{tabular}{lrrrrrrl}\toprule ID & M & O & A & I & R & Q & Moda\\\midrule
+\begin{center}\captionof{table}{Clasificación Kano de las ocho características evaluadas}\label{tab:kano}
+\begin{tabular}{lrrrrrrl}\toprule ID & M & O & A & I & R & Q & Moda\\\midrule
 RF-03 &0&3&0&2&0&0&O\\ RF-04 &0&1&1&3&0&0&I\\ RF-05 &1&2&1&1&0&0&O\\ RF-07 &1&2&1&1&0&0&O\\ RF-08 &2&1&1&1&0&0&M\\ RF-10 &1&1&1&2&0&0&I\\ RF-11 &1&2&1&1&0&0&O\\ RF-12 &1&1&2&1&0&0&A\\\bottomrule\end{tabular}\end{center}
 \pend{Interpretar personalmente los resultados y confirmar los perfiles y la procedencia de los participantes.}
 \clearpage
@@ -57,7 +61,8 @@ RF-03 &0&3&0&2&0&0&O\\ RF-04 &0&1&1&3&0&0&I\\ RF-05 &1&2&1&1&0&0&O\\ RF-07 &1&2&
 Se recibieron seis registros entre el 15 y el 16 de diciembre. Son válidos los de P01, P07 y P08, que distribuyen exactamente 100 puntos. Son inválidos el de P03 (1980 puntos) y los dos envíos de P06 (200 y 94 puntos). Los registros inválidos se conservan sin modificar en los CSV originales y se excluyen del análisis. El total de cada requisito suma los puntos de las tres votaciones válidas:
 \[T_j=\sum_{i\in\{\mathrm{P01},\,\mathrm{P07},\,\mathrm{P08}\}}v_{ij},\qquad \sum_{j=1}^{20}T_j=300\]
 Los requisitos con igual total reciben el promedio de las posiciones que ocupan.
-\begin{center}\begin{tabular}{lcrrr}\toprule ID & MoSCoW & Total & Rango M & Rango V\\\midrule
+\begin{center}\captionof{table}{Resultados de la votación ponderada con las tres votaciones válidas}\label{tab:votacion}
+\begin{tabular}{lcrrr}\toprule ID & MoSCoW & Total & Rango M & Rango V\\\midrule
 \tabladatos{datos/resultados_votacion.tex}
 \bottomrule\end{tabular}\end{center}
 \section{Comparación y correlación de Spearman}
@@ -66,10 +71,22 @@ Se asigna orden M, S, C, W a MoSCoW; los empates reciben el promedio de sus posi
 donde $R_j$ y $S_j$ son los rangos de MoSCoW y de la votación del requisito $j$, con $n=20$. El coeficiente no representa una inferencia poblacional ni una validación de las prioridades. \pend{Interpretar el signo y la magnitud del coeficiente.}
 \clearpage
 \subsection{Matriz de comparación para revisión}
-\begin{center}\begin{tabular}{lccr}\toprule ID & MoSCoW & Kano & Rango voto\\\midrule
+\begin{center}\captionof{table}{Comparación de MoSCoW, Kano y votación ponderada}\label{tab:matriz}
+\begin{tabular}{lccr}\toprule ID & MoSCoW & Kano & Rango voto\\\midrule
 RF-03 & M & O & 18\\ RF-04 & M & I & 18\\ RF-05 & M & O & 18\\ RF-07 & S & O & 13\\ RF-08 & S & M & 13\\ RF-10 & S & I & 13\\ RF-11 & M & O & 8\\ RF-12 & C & A & 8\\\bottomrule\end{tabular}\end{center}
 Los doce requisitos restantes no fueron evaluados mediante Kano. Sus categorías no deben inferirse. Kano clasifica expectativas y no define por sí solo un orden total de implementación.
-\textbf{Puntos para el análisis propio:} RF-04 es Must, tiene rango 18 y Kano I; RF-08 es Should, pero Kano M; RF-11 es Must y Kano O, y ocupa el rango 8. RC-07 (Must) y RC-08 (Won't) lideran la votación, pero no se evaluaron mediante Kano. Explicar estas diferencias considerando los perfiles y la naturaleza de cada técnica.
+\subsection{Análisis comparativo}
+Considero que los participantes dieron mayor importancia a la integridad y al almacenamiento de los datos (RC-07 y RC-08, Tabla~\ref{tab:votacion}) porque buscan que la información registrada en el sistema se conserve correctamente y que no se pierdan datos importantes, como las ventas realizadas o las deudas de los clientes.
+
+Respecto al almacenamiento de 100\,000 registros de ventas (RC-08), considero que no es necesario desde la primera versión, debido a que una tienda pequeña no maneja inicialmente esa cantidad de ventas. Sin embargo, sería importante tenerlo en cuenta para futuras versiones, dependiendo del crecimiento del negocio.
+
+El registro de ventas y fiados (RF-02 y RF-03) comprende funcionalidades necesarias para llevar el control del negocio. Aunque hayan recibido menos puntos en la votación ponderada (Tabla~\ref{tab:votacion}), considero que deben mantenerse, ya que sin ellas el sistema no cumpliría con uno de sus principales objetivos.
+
+Las diferencias entre las técnicas (Tabla~\ref{tab:matriz}) pudieron verse influidas por los perfiles de los participantes, debido a que un cliente no tiene las mismas necesidades ni responsabilidades que el propietario de una tienda. Cada participante puede dar mayor importancia a diferentes requisitos según su experiencia con el negocio.
+
+Respecto a las deudas con proveedores (RF-08), considero que este requisito debería incluirse en la primera versión, ya que permite al propietario llevar un mejor control de sus deudas y conocer cuánto dinero tiene pendiente de pagar. Aunque MoSCoW lo clasificó como Should, el modelo Kano lo identificó como una característica obligatoria (Tabla~\ref{tab:kano}).
+
+El resultado de la correlación de Spearman fue de $\input{datos/coeficiente_spearman.tex}$. Considero conveniente utilizar las tres técnicas en conjunto, ya que cada una permite conocer diferentes aspectos de los requisitos. De esta manera, se pueden tomar mejores decisiones considerando tanto las necesidades de los usuarios como las del negocio.
 \section{Propuesta de primera versión}
 \pend{Decidir la lista final ordenada, justificar dependencias, esfuerzo y exclusiones. Considerar el registro de clientes y productos como dependencias de las ventas, y los proveedores como dependencia de compras y saldos. No tratar la clasificación de la votación como una decisión validada.}
 \section{Conclusiones}
