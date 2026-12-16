@@ -22,7 +22,7 @@ En este repositorio se publicarán las **tareas individuales de Ingeniería de R
    Evaluación práctica sobre el sistema de recolección de leche de la Asociación de Ganaderos «El Progreso». Incluye la clasificación de requisitos, priorización mediante MoSCoW, votación ponderada y resolución de conflictos. Se adjuntan las tres fotografías de la prueba escrita y su transcripción en LaTeX. [Descargar el PDF](./EV-PRAC-02/main.pdf?raw=true).
 
 5. **[TA-TAR-02 — Priorización de requisitos con MoSCoW, Kano y votación ponderada](./TA-TAR-02/) (avance)**  
-   Dominio 20: tienda de abarrotes con fiado, proveedores y caja. Incluye un catálogo de 20 requisitos con priorización MoSCoW (Must = 43/79 puntos de esfuerzo, 54,43 %), los resultados de la encuesta Kano (cinco respuestas completas) y de la votación ponderada, y la comparación de prioridades mediante la correlación de Spearman (ρ ≈ 0,250335). Solo uno de los tres registros de votación suma 100 puntos, por lo que el ranking y la correlación son exploratorios y se basan en una normalización proporcional; los CSV originales se conservan sin cambios. El análisis, la propuesta final y las conclusiones están pendientes. [Descargar el PDF](./TA-TAR-02/main.pdf?raw=true).
+   Dominio 20: tienda de abarrotes con fiado, proveedores y caja. Incluye un catálogo de 20 requisitos con priorización MoSCoW (Must = 43/79 puntos de esfuerzo, 54,43 %), los resultados de la encuesta Kano (cinco respuestas completas) y de la votación ponderada, y la comparación de prioridades mediante la correlación de Spearman (ρ ≈ −0,3363). La votación usa las tres votaciones válidas (P01, P07 y P08); los registros inválidos se conservan sin cambios y quedan excluidos del análisis. El análisis, la propuesta final y las conclusiones están pendientes. [Descargar el PDF](./TA-TAR-02/main.pdf?raw=true).
 
 ## Estructura del repositorio
 
@@ -69,11 +69,11 @@ En este repositorio se publicarán las **tareas individuales de Ingeniería de R
     ├── datos/
     │   ├── requisitos.csv, requisitos.tex
     │   ├── kano_original.csv, respuestas_kano.csv, caracteristicas_kano.csv
-    │   ├── votaciones_originales.csv, votaciones.csv, control_votaciones.csv
-    │   ├── votaciones_normalizadas.csv, control_normalizacion.csv
-    │   ├── resultados_kano.csv, resultados_votacion_exploratoria.csv
-    │   ├── spearman_exploratorio.csv, coeficiente_exploratorio.csv
-    │   ├── resultados_normalizados.tex
+    │   ├── votaciones_originales.csv, control_votaciones.csv
+    │   ├── votaciones_originales_16dic.csv, control_votaciones_16dic.csv
+    │   ├── votaciones.csv
+    │   ├── resultados_kano.csv, resultados_votacion.csv, resultados_votacion.tex
+    │   ├── coeficiente_spearman.csv, coeficiente_spearman.tex
     │   └── registro_participantes.csv
     └── evidencias/
         └── MANIFIESTO.md
@@ -136,13 +136,14 @@ cd TA-TAR-02
 python scripts/calcular.py
 ```
 
-La salida esperada es `Must: 43/79 = 54.43%` y `Spearman exploratorio: 0.2503352...`.
+La salida esperada es `Must: 43/79 = 54.43%`, `Spearman (n=20): -0.336309` y `Votaciones válidas: P01, P07, P08 | puntos totales: 300`.
 
-El informe requiere **XeLaTeX**, la fuente **Latin Modern Roman** y los paquetes `fontspec`, `babel`, `geometry`, `longtable`, `array`, `booktabs`, `amsmath` y `hyperref`. La bibliografía está incluida en `main.tex`, por lo que no se necesita BibTeX:
+El informe requiere **XeLaTeX**, la fuente **Latin Modern Roman** y los paquetes `fontspec`, `babel`, `geometry`, `longtable`, `array`, `booktabs`, `amsmath` y `hyperref`. La bibliografía se genera con **BibTeX** a partir de `referencias.bib`, con el estilo `IEEEtran`:
 
 ```bash
 cd TA-TAR-02
 xelatex -interaction=nonstopmode -halt-on-error main.tex
+bibtex main
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
@@ -159,6 +160,6 @@ Las capturas de Instagram documentan las pantallas observadas. Los umbrales de c
 
 Las fotografías de las evaluaciones prácticas se conservan en las carpetas de evidencias correspondientes.
 
-En TA-TAR-02, los participantes se identifican con códigos (P01–P06) y no se publican datos personales ni las exportaciones XLSX. Las respuestas originales se conservan; cualquier transformación se guarda en archivos derivados.
+En TA-TAR-02, los participantes se identifican con códigos (P01–P08) y no se publican datos personales ni las exportaciones XLSX. Las respuestas originales se conservan; cualquier transformación se guarda en archivos derivados.
 
 En los informes se declara el uso de ChatGPT como herramienta de apoyo. El alcance de su utilización se documenta en cada actividad.
