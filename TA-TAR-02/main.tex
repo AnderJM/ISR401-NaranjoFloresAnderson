@@ -29,7 +29,16 @@ El sistema estaría dirigido principalmente a los propietarios de las tiendas. S
 
 La identificación de los requisitos es importante porque permite conocer qué necesita el sistema antes de comenzar su desarrollo. La priorización ayuda a determinar cuáles de estas necesidades deben atenderse primero.
 \section{Fundamentación conceptual}
-Las fichas públicas de ISO identifican la ingeniería de requisitos y el modelo de calidad del producto como los ámbitos de las normas 29148 y 25010, respectivamente \cite{iso29148,iso25010}. \pend{Consultar las fuentes, incorporar referencias verificadas de MoSCoW, Kano, votación y Spearman, y explicar con palabras propias cómo se aplican. No afirmar haber leído normas completas si solo se consultaron sus fichas.}
+\subsection{Ingeniería de requisitos y calidad del software}
+Las normas de ingeniería de requisitos permiten seguir una estructura adecuada durante la especificación de los requisitos. Asimismo, establecer criterios de calidad es importante para el desarrollo del software y para comprobar que el sistema cumpla con las características esperadas~\cite{iso29148,iso25010}.
+\subsection{Método MoSCoW}
+La diferencia entre un requisito Must y uno Could es que el primero es indispensable para el funcionamiento de la versión prevista del sistema, mientras que el segundo puede mejorar el sistema, pero no es necesario implementarlo desde el principio~\cite{miranda2022}.
+\subsection{Modelo Kano}
+Mediante las preguntas funcionales y disfuncionales podemos conocer qué tan importante es una funcionalidad para el usuario, si le genera satisfacción tenerla o si le causaría insatisfacción que el sistema no la tenga~\cite{kano1984}.
+\subsection{Votación ponderada}
+La votación ponderada permite que los participantes distribuyan una cantidad limitada de puntos entre los requisitos, según la importancia que consideran que tiene cada uno. De esta manera, se puede establecer un orden de prioridad tomando en cuenta las opiniones de los participantes~\cite{castillo2024}.
+\subsection{Correlación de Spearman}
+Un resultado negativo indica que los órdenes de prioridad tienden a presentar una relación inversa. Algunos requisitos que consideramos importantes mediante MoSCoW pudieron recibir una menor cantidad de puntos en la votación y viceversa.
 \section{Catálogo y priorización MoSCoW}
 La tabla contiene propuestas iniciales, no decisiones validadas. Las unidades de esfuerzo son relativas; se deben revisar con el alcance y justificar la escala. M: Must, S: Should, C: Could, W: Won't en esta versión.
 {\small\begin{longtable}{|>{\raggedright\arraybackslash}p{1.25cm}|>{\raggedright\arraybackslash}p{6.1cm}|c|c|>{\raggedright\arraybackslash}p{4.2cm}|}\hline
