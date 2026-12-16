@@ -17,25 +17,19 @@ out=[]
 for i in sorted(kids):
  c=counts[i]; top=max(c.values());out.append([i,*[c[j] for j in 'MOAIRQ'],'/'.join(j for j in 'MOAIRQ' if c[j]==top)])
 write('resultados_kano.csv',['id',*'MOAIRQ','moda_o_empate'],out)
-from fractions import Fraction
-raw=read('votaciones_originales.csv')
-assert len({x['participante'] for x in raw})==len(raw)
-normalized=[]; shown=[]; control=[]
-for x in raw:
- vals=[int(x[i]) for i in ids]; total=sum(vals); assert total>0 and min(vals)>=0
- exact=[Fraction(100*z,total) for z in vals]; normalized.append(exact)
- cents=[int(z*100) for z in exact]
- for j in sorted(range(len(ids)),key=lambda j: (-(exact[j]*100-cents[j]),j))[:10000-sum(cents)]: cents[j]+=1
- assert sum(cents)==10000
- shown.append([x['participante'],*[f'{z/100:.2f}' for z in cents]])
- control.append([x['participante'],total,'original válida' if total==100 else 'normalizada; original inválida'])
-write('votaciones_normalizadas.csv',['participante',*ids],shown)
-write('control_normalizacion.csv',['participante','total_original','estado'],control)
-points=[sum(x[j] for x in normalized) for j in range(len(ids))]; a=ranks([{'M':4,'S':3,'C':2,'W':1}[x['categoria_provisional']] for x in r]);b=ranks(points)
-rho=statistics.correlation(a,b)
-write('resultados_votacion_exploratoria.csv',['id','puntos_normalizados','rango'],[[i,f'{float(p):.6f}',q] for i,p,q in sorted(zip(ids,points,b),key=lambda x:x[2])])
-write('spearman_exploratorio.csv',['id','rango_moscow','rango_votacion'],zip(ids,a,b));write('coeficiente_exploratorio.csv',['rho'],[[rho]])
-print('Spearman exploratorio:',rho)
-with (D/'resultados_normalizados.tex').open('w',encoding='utf8') as f:
- for i,p,q in sorted(zip(ids,points,b),key=lambda x:x[2]):
-  j=ids.index(i);f.write(f'{i} & {r[j]["categoria_provisional"]} & {float(p):.4f} & {a[j]:g} & {q:g} '+chr(92)*2+'\n')
+# Votación ponderada: solo las votaciones válidas (100 puntos exactos).
+# Los registros originales e inválidos se conservan aparte y no se usan.
+ctrl=read('control_votaciones_16dic.csv'); orig={x['registro']:x for x in read('votaciones_originales_16dic.csv')}
+validos=[x for x in ctrl if x['estado']=='valida']
+for x in ctrl:
+ suma=sum(int(orig[x['registro']][i]) for i in ids); assert suma==int(x['suma']) and (suma==100)==(x['estado']=='valida'),x
+assert [x['participante'] for x in v]==[x['participante'] for x in validos],'votaciones.csv no coincide con los registros válidos'
+for x,c in zip(v,validos):
+ vals=[int(x[i]) for i in ids]; assert min(vals)>=0 and sum(vals)==100 and vals==[int(orig[c['registro']][i]) for i in ids],x['participante']
+puntos=[sum(int(x[i]) for x in v) for i in ids]; assert sum(puntos)==100*len(v)
+rv=ranks(puntos); orden=sorted(range(len(ids)),key=lambda j:(rv[j],j))
+num=lambda z:f'{z:g}'.replace('.',',')
+write('resultados_votacion.csv',['id','moscow','puntos','rango_votacion'],[[ids[j],r[j]['categoria_provisional'],puntos[j],rv[j]] for j in orden])
+with (D/'resultados_votacion.tex').open('w',encoding='utf-8') as f:
+ for j in orden: f.write(f'{ids[j]} & {r[j]["categoria_provisional"]} & {puntos[j]} & {num(rv[j])} '+chr(92)*2+'\n')
+print('Votaciones válidas:',', '.join(x['participante'] for x in v),'| puntos totales:',sum(puntos))

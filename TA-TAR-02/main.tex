@@ -5,6 +5,7 @@
 \usepackage{longtable,array,booktabs,amsmath,hyperref}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \newcommand{\pend}[1]{\textbf{Pendiente:} #1}
+\makeatletter\newcommand{\tabladatos}[1]{\@@input #1 }\makeatother % \input primitivo: admite \bottomrule tras el archivo
 \begin{document}
 \begin{center}
 {\Large Universidad Técnica Estatal de Quevedo}\\
@@ -35,13 +36,13 @@ Datos exportados el 15 de diciembre: cinco respuestas completas, 40 parejas func
 RF-03 &0&3&0&2&0&0&O\\ RF-04 &0&1&1&3&0&0&I\\ RF-05 &1&2&1&1&0&0&O\\ RF-07 &1&2&1&1&0&0&O\\ RF-08 &2&1&1&1&0&0&M\\ RF-10 &1&1&1&2&0&0&I\\ RF-11 &1&2&1&1&0&0&O\\ RF-12 &1&1&2&1&0&0&A\\\bottomrule\end{tabular}\end{center}
 \pend{Interpretar personalmente los resultados y confirmar los perfiles y la procedencia de los participantes.}
 \clearpage
-\section{Votación ponderada: análisis exploratorio}
-Se recibieron tres registros: P01 (100 puntos), P03 (1980 puntos) y P06 (200 puntos). Solo P01 cumple la restricción original. Se mantienen intactas las respuestas y se aplica una transformación proporcional a los tres registros, como análisis exploratorio, no como sustitución de las votaciones válidas exigidas. La transformación conserva las razones entre puntuaciones de cada participante y asigna el mismo peso total a cada registro.
-\[p_{ij}=100\frac{v_{ij}}{\sum_{k=1}^{20}v_{ik}},\qquad T_j=\sum_{i=1}^{3}p_{ij}\]
-Por ejemplo, los 90 puntos de P03 para RF-01 equivalen a $100(90/1980)=4,54545$ puntos normalizados. Los CSV presentan dos decimales por participante, ajustados por restos mayores para sumar exactamente 100; el ranking utiliza fracciones exactas antes del redondeo. El registro válido P01 asignó cinco puntos a todos los requisitos y no distingue preferencias.
-\begin{center}\begin{tabular}{lrrrr}\toprule ID & MoSCoW & Total & Rango M & Rango V\\\midrule
-\input{datos/resultados_normalizados.tex}
-\end{tabular}\end{center}
+\section{Votación ponderada}
+Se recibieron seis registros entre el 15 y el 16 de diciembre. Son válidos los de P01, P07 y P08, que distribuyen exactamente 100 puntos. Son inválidos el de P03 (1980 puntos) y los dos envíos de P06 (200 y 94 puntos). Los registros inválidos se conservan sin modificar en los CSV originales y se excluyen del análisis. El total de cada requisito suma los puntos de las tres votaciones válidas:
+\[T_j=\sum_{i\in\{\mathrm{P01},\,\mathrm{P07},\,\mathrm{P08}\}}v_{ij},\qquad \sum_{j=1}^{20}T_j=300\]
+Los requisitos con igual total reciben el promedio de las posiciones que ocupan.
+\begin{center}\begin{tabular}{lcrr}\toprule ID & MoSCoW & Total & Rango V\\\midrule
+\tabladatos{datos/resultados_votacion.tex}
+\bottomrule\end{tabular}\end{center}
 \section{Comparación y correlación de Spearman}
 Se asigna orden M, S, C, W a MoSCoW; los empates reciben el promedio de sus posiciones. Para la votación se ordenan los totales de mayor a menor, también con rangos promedio. La correlación de Pearson de los rangos es:
 \[\rho=\frac{\sum_j(R_j-\bar R)(S_j-\bar S)}{\sqrt{\sum_j(R_j-\bar R)^2\sum_j(S_j-\bar S)^2}}=0,250335\]
@@ -49,9 +50,9 @@ La asociación observada es positiva débil. No representa una inferencia poblac
 \clearpage
 \subsection{Matriz de comparación para revisión}
 \begin{center}\begin{tabular}{lccr}\toprule ID & MoSCoW & Kano & Rango voto\\\midrule
-RF-03 & M & O & 7\\ RF-04 & M & I & 4\\ RF-05 & M & O & 8.5\\ RF-07 & S & O & 11\\ RF-08 & S & M & 13.5\\ RF-10 & S & I & 17\\ RF-11 & M & O & 19\\ RF-12 & C & A & 17\\\bottomrule\end{tabular}\end{center}
+RF-03 & M & O & 18\\ RF-04 & M & I & 18\\ RF-05 & M & O & 18\\ RF-07 & S & O & 13\\ RF-08 & S & M & 13\\ RF-10 & S & I & 13\\ RF-11 & M & O & 8\\ RF-12 & C & A & 8\\\bottomrule\end{tabular}\end{center}
 Los doce requisitos restantes no fueron evaluados mediante Kano. Sus categorías no deben inferirse. Kano clasifica expectativas y no define por sí solo un orden total de implementación.
-\textbf{Puntos para el análisis propio:} RF-04 es Must, tiene rango 4 y Kano I; RF-08 es Should, pero Kano M; RF-11 es Must y Kano O, aunque ocupa rango 19. RC-01 y RC-02 lideran el ranking exploratorio, pero no se evaluaron mediante Kano. Explicar estas diferencias considerando los perfiles y la naturaleza de cada técnica.
+\textbf{Puntos para el análisis propio:} RF-04 es Must, tiene rango 18 y Kano I; RF-08 es Should, pero Kano M; RF-11 es Must y Kano O, y ocupa el rango 8. RC-07 (Must) y RC-08 (Won't) lideran la votación, pero no se evaluaron mediante Kano. Explicar estas diferencias considerando los perfiles y la naturaleza de cada técnica.
 \section{Propuesta de primera versión}
 \pend{Decidir la lista final ordenada, justificar dependencias, esfuerzo y exclusiones. Considerar el registro de clientes y productos como dependencias de las ventas, y los proveedores como dependencia de compras y saldos. No tratar el ranking exploratorio como una decisión validada.}
 \section{Conclusiones}
