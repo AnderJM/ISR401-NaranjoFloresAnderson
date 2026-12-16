@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}\IfFontExistsTF{Latin Modern Roman}{\setmainfont{Latin Modern Roman}}{\setmainfont{Liberation Serif}}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{longtable,array,booktabs,amsmath,hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\pend}[1]{\textbf{Pendiente:} #1}
+\begin{document}
+\begin{center}
+{\Large Universidad Técnica Estatal de Quevedo}\\
+Facultad de Ciencias de la Computación -- Carrera de Software\\[8pt]
+{\Large\bfseries TA-TAR-02 -- SUM}\\
+{\large Priorización de requisitos con MoSCoW, Kano y votación ponderada}\\[8pt]
+Anderson Jeampiere Naranjo Flores\\
+ISR-401 -- Cuarto nivel, paralelo A\\
+Docente: PhD. Gleiston Cicerón Guerrero Ulloa\\
+Dominio 20: Tienda de abarrotes: fiado, proveedores y caja\\
+\textbf{Borrador de apoyo -- pendiente de validación y autoría del estudiante}
+\end{center}
+\section{Contexto y alcance}
+\pend{Describir el negocio observado, sus procesos, problemas y partes interesadas a partir de contactos reales. Delimitar el sistema y explicar el objetivo de la priorización.}
+\section{Fundamentación conceptual}
+Las fichas públicas de ISO identifican la ingeniería de requisitos y el modelo de calidad del producto como los ámbitos de las normas 29148 y 25010, respectivamente \cite{iso29148,iso25010}. \pend{Consultar las fuentes, incorporar referencias verificadas de MoSCoW, Kano, votación y Spearman, y explicar con palabras propias cómo se aplican. No afirmar haber leído normas completas si solo se consultaron sus fichas.}
+\section{Catálogo y priorización MoSCoW}
+La tabla contiene propuestas iniciales, no decisiones validadas. Las unidades de esfuerzo son relativas; se deben revisar con el alcance y justificar la escala. M: Must, S: Should, C: Could, W: Won't en esta versión.
+{\small\begin{longtable}{|p{1.25cm}|p{6.1cm}|c|c|p{4.2cm}|}\hline
+ID & El sistema deberá (propuesta) & Cat. & Esf. & Justificación provisional \\ \hline\endhead
+\input{datos/requisitos.tex}
+\end{longtable}}
+El esfuerzo provisional Must es de 43 puntos sobre 79, equivalente al 54,43\%. \pend{Validar los requisitos y justificar personalmente la escala de esfuerzo y las prioridades.}
+\[P_M=100\frac{\sum_{i\in M}e_i}{\sum_{i=1}^{20}e_i}\leq 60\%\]
+\section{Aplicación de Kano}
+Datos exportados el 15 de diciembre: cinco respuestas completas, 40 parejas funcional/disfuncional. Los cinco registros declaran el perfil de cliente habitual. Se conservan las respuestas originales y la codificación de 1 a 5 en los CSV. La clasificación se obtuvo mediante la matriz Kano y la categoría de mayor frecuencia; no se observan empates en la moda.
+\begin{center}\begin{tabular}{lrrrrrrl}\toprule ID & M & O & A & I & R & Q & Moda\\\midrule
+RF-03 &0&3&0&2&0&0&O\\ RF-04 &0&1&1&3&0&0&I\\ RF-05 &1&2&1&1&0&0&O\\ RF-07 &1&2&1&1&0&0&O\\ RF-08 &2&1&1&1&0&0&M\\ RF-10 &1&1&1&2&0&0&I\\ RF-11 &1&2&1&1&0&0&O\\ RF-12 &1&1&2&1&0&0&A\\\bottomrule\end{tabular}\end{center}
+\pend{Interpretar personalmente los resultados y confirmar los perfiles y la procedencia de los participantes.}
+\clearpage
+\section{Votación ponderada: análisis exploratorio}
+Se recibieron tres registros: P01 (100 puntos), P03 (1980 puntos) y P06 (200 puntos). Solo P01 cumple la restricción original. Se mantienen intactas las respuestas y se aplica una transformación proporcional a los tres registros, como análisis exploratorio, no como sustitución de las votaciones válidas exigidas. La transformación conserva las razones entre puntuaciones de cada participante y asigna el mismo peso total a cada registro.
+\[p_{ij}=100\frac{v_{ij}}{\sum_{k=1}^{20}v_{ik}},\qquad T_j=\sum_{i=1}^{3}p_{ij}\]
+Por ejemplo, los 90 puntos de P03 para RF-01 equivalen a $100(90/1980)=4,54545$ puntos normalizados. Los CSV presentan dos decimales por participante, ajustados por restos mayores para sumar exactamente 100; el ranking utiliza fracciones exactas antes del redondeo. El registro válido P01 asignó cinco puntos a todos los requisitos y no distingue preferencias.
+\begin{center}\begin{tabular}{lrrrr}\toprule ID & MoSCoW & Total & Rango M & Rango V\\\midrule
+\input{datos/resultados_normalizados.tex}
+\end{tabular}\end{center}
+\section{Comparación y correlación de Spearman}
+Se asigna orden M, S, C, W a MoSCoW; los empates reciben el promedio de sus posiciones. Para la votación se ordenan los totales de mayor a menor, también con rangos promedio. La correlación de Pearson de los rangos es:
+\[\rho=\frac{\sum_j(R_j-\bar R)(S_j-\bar S)}{\sqrt{\sum_j(R_j-\bar R)^2\sum_j(S_j-\bar S)^2}}=0,250335\]
+La asociación observada es positiva débil. No representa una inferencia poblacional ni una validación de las prioridades.
+\clearpage
+\subsection{Matriz de comparación para revisión}
+\begin{center}\begin{tabular}{lccr}\toprule ID & MoSCoW & Kano & Rango voto\\\midrule
+RF-03 & M & O & 7\\ RF-04 & M & I & 4\\ RF-05 & M & O & 8.5\\ RF-07 & S & O & 11\\ RF-08 & S & M & 13.5\\ RF-10 & S & I & 17\\ RF-11 & M & O & 19\\ RF-12 & C & A & 17\\\bottomrule\end{tabular}\end{center}
+Los doce requisitos restantes no fueron evaluados mediante Kano. Sus categorías no deben inferirse. Kano clasifica expectativas y no define por sí solo un orden total de implementación.
+\textbf{Puntos para el análisis propio:} RF-04 es Must, tiene rango 4 y Kano I; RF-08 es Should, pero Kano M; RF-11 es Must y Kano O, aunque ocupa rango 19. RC-01 y RC-02 lideran el ranking exploratorio, pero no se evaluaron mediante Kano. Explicar estas diferencias considerando los perfiles y la naturaleza de cada técnica.
+\section{Propuesta de primera versión}
+\pend{Decidir la lista final ordenada, justificar dependencias, esfuerzo y exclusiones. Considerar el registro de clientes y productos como dependencias de las ventas, y los proveedores como dependencia de compras y saldos. No tratar el ranking exploratorio como una decisión validada.}
+\section{Conclusiones}
+\pend{Redactar conclusiones propias, revisar la interpretación de las discrepancias y reconocer que dos registros no cumplen la consigna original, la muestra es reducida y los perfiles de Kano son clientes habituales.}
+\section{Declaración de uso de inteligencia artificial}
+Se utilizó ChatGPT (GPT-6.2) para preparar esta plantilla, propuestas de requisitos, instrumentos y código de cálculo. \pend{Registrar las demás herramientas efectivamente utilizadas, versiones, alcance de la ayuda y verificaciones realizadas por el estudiante.}
+\begin{thebibliography}{9}
+\bibitem{iso29148} ISO/IEC/IEEE, \emph{Systems and software engineering -- Life cycle processes -- Requirements engineering}, ISO/IEC/IEEE 29148:2018, 2018. [En línea]. Disponible: \url{https://www.iso.org/standard/72089.html}
+\bibitem{iso25010} ISO/IEC, \emph{Systems and software engineering -- Systems and software Quality Requirements and Evaluation (SQuaRE) -- Product quality model}, ISO/IEC 25010:2023, 2023. [En línea]. Disponible: \url{https://www.iso.org/standard/78176.html}
+\end{thebibliography}
+\end{document}
