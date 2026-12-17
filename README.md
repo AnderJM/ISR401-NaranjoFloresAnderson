@@ -21,8 +21,8 @@ En este repositorio se publicarán las **tareas individuales de Ingeniería de R
 4. **[EV-PRAC-02 — Evaluación parcial de las unidades I y II](./EV-PRAC-02/)**  
    Evaluación práctica sobre el sistema de recolección de leche de la Asociación de Ganaderos «El Progreso». Incluye la clasificación de requisitos, priorización mediante MoSCoW, votación ponderada y resolución de conflictos. Se adjuntan las tres fotografías de la prueba escrita y su transcripción en LaTeX. [Descargar el PDF](./EV-PRAC-02/main.pdf?raw=true).
 
-5. **[TA-TAR-02 — Priorización de requisitos con MoSCoW, Kano y votación ponderada](./TA-TAR-02/) (avance)**  
-   Dominio 20: tienda de abarrotes con fiado, proveedores y caja. Incluye un catálogo de 20 requisitos con priorización MoSCoW (Must = 43/79 puntos de esfuerzo, 54,43 %), los resultados de la encuesta Kano (cinco respuestas completas) y de la votación ponderada, y la comparación de prioridades mediante la correlación de Spearman (ρ ≈ −0,3363). La votación usa las tres votaciones válidas (P01, P07 y P08); los registros inválidos se conservan sin cambios y quedan excluidos del análisis. El análisis, la propuesta final y las conclusiones están pendientes. [Descargar el PDF](./TA-TAR-02/main.pdf?raw=true).
+5. **[TA-TAR-02 — Priorización de requisitos con MoSCoW, Kano y votación ponderada](./TA-TAR-02/)**  
+   Dominio 20: tienda de abarrotes con fiado, proveedores y caja. Incluye un catálogo de 20 requisitos con priorización MoSCoW (Must = 43/79 puntos de esfuerzo, 54,43 %), los resultados de la encuesta Kano (cinco respuestas completas) y de la votación ponderada, y la comparación de prioridades mediante la correlación de Spearman (ρ ≈ −0,3363). La votación usa las tres votaciones válidas (P01, P07 y P08); los registros inválidos se conservan sin cambios y quedan excluidos del análisis. Incluye además el análisis comparativo, el alcance de la primera versión (17 requisitos incluidos y 3 aplazados; esfuerzo 68/79, 86,08 %) y las conclusiones. [Descargar el PDF](./TA-TAR-02/main.pdf?raw=true).
 
 ## Estructura del repositorio
 
@@ -74,6 +74,7 @@ En este repositorio se publicarán las **tareas individuales de Ingeniería de R
     │   ├── votaciones.csv
     │   ├── resultados_kano.csv, resultados_votacion.csv, resultados_votacion.tex
     │   ├── coeficiente_spearman.csv, coeficiente_spearman.tex
+    │   ├── alcance_v1.csv, alcance_v1.tex
     │   └── registro_participantes.csv
     └── evidencias/
         └── MANIFIESTO.md
@@ -136,7 +137,7 @@ cd TA-TAR-02
 python scripts/calcular.py
 ```
 
-La salida esperada es `Must: 43/79 = 54.43%`, `Spearman (n=20): -0.336309` y `Votaciones válidas: P01, P07, P08 | puntos totales: 300`.
+La salida esperada es `Must: 43/79 = 54.43%`, `Spearman (n=20): -0.336309`, `Votaciones válidas: P01, P07, P08 | puntos totales: 300` y `Alcance v1: incluido 17 requisitos, esfuerzo 68/79 = 86,08 %, aplazado 3 requisitos, esfuerzo 11/79 = 13,92 %`.
 
 El informe requiere **XeLaTeX**, la fuente **Latin Modern Roman** y los paquetes `fontspec`, `babel`, `geometry`, `longtable`, `array`, `booktabs`, `amsmath` y `hyperref`. La bibliografía se genera con **BibTeX** a partir de `referencias.bib`, con el estilo `IEEEtran`:
 
@@ -162,4 +163,4 @@ Las fotografías de las evaluaciones prácticas se conservan en las carpetas de 
 
 En TA-TAR-02, los participantes se identifican con códigos (P01–P08) y no se publican datos personales ni las exportaciones XLSX. Las respuestas originales se conservan; cualquier transformación se guarda en archivos derivados.
 
-En los informes se declara el uso de ChatGPT como herramienta de apoyo. El alcance de su utilización se documenta en cada actividad.
+En los informes se declara el uso de ChatGPT como herramienta de apoyo; en TA-TAR-02 también se declara el uso de Claude Code. El alcance de su utilización se documenta en cada actividad.
