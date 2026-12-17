@@ -12,7 +12,7 @@ Dominio 20: tienda de abarrotes con fiado, proveedores y caja. Los participantes
 | `datos/votaciones_originales_16dic.csv`, `datos/control_votaciones_16dic.csv` | Los seis registros de votación con fecha y hora, y la suma y el estado de cada uno. |
 | `datos/votaciones.csv` | Las tres votaciones válidas (P01, P07 y P08) que se usan en el análisis. |
 | `datos/registro_participantes.csv` | Perfil declarado, consentimiento y fecha de cada registro. |
-| `datos/alcance_v1.csv` | Decisión del estudiante para la primera versión (incluido o aplazado) de cada requisito. |
+| `datos/alcance_v1.csv` | Decisión sobre el alcance de la primera versión (incluido o aplazado) de cada requisito. |
 | `evidencias/MANIFIESTO.md` | Procedencia y limitaciones de los datos, y aclaración de los códigos de participante. |
 | `INSTRUMENTOS.md` | Diseño inicial de las encuestas y preguntas tal como se aplicaron. |
 
@@ -39,7 +39,7 @@ Spearman se calcula como la correlación de Pearson entre los rangos de MoSCoW (
 
 ## Compilación del informe
 
-Requiere **XeLaTeX** y **BibTeX** (probado con MiKTeX), la fuente Latin Modern Roman y los paquetes `fontspec`, `babel` (español), `geometry`, `longtable`, `array`, `booktabs`, `amsmath` y `hyperref`. La bibliografía está en `referencias.bib` y usa el estilo `IEEEtran`. Desde esta carpeta:
+Requiere **XeLaTeX** y **BibTeX** (probado con MiKTeX), la fuente Latin Modern Roman y los paquetes `fontspec`, `babel` (español), `geometry`, `longtable`, `array`, `booktabs`, `amsmath`, `caption` y `hyperref`. La bibliografía está en `referencias.bib` y usa el estilo `IEEEtran`. Desde esta carpeta:
 
 ```sh
 xelatex -interaction=nonstopmode -halt-on-error main.tex
@@ -60,6 +60,6 @@ Hasta el 15/12/2026, el análisis de la votación usó una normalización propor
 
 ## Uso de inteligencia artificial
 
-- **ChatGPT (GPT-6.2):** se utilizó para preparar la plantilla inicial del informe, las propuestas de requisitos con su categoría y esfuerzo iniciales, los instrumentos de las encuestas y la primera versión del código de cálculo.
-- **Claude Code (Claude Opus 5.5):** se utilizó el 16/12/2026 para integrar los datos de la votación, adaptar el código de cálculo a las votaciones válidas y al alcance de la primera versión, comprobar los cálculos, verificar los metadatos de las referencias e incorporarlas con BibTeX, incorporar en LaTeX los textos del estudiante con revisión ortográfica, corregir la compilación y actualizar esta documentación.
-- Los textos de contexto, fundamentación, interpretaciones, análisis comparativo, alcance y conclusiones, así como las decisiones de priorización, son del estudiante, que revisó y aprobó cada cambio antes de publicarlo.
+- **ChatGPT (GPT-6.2):** lo utilicé para preparar la plantilla inicial del informe, las propuestas de requisitos con su categoría y esfuerzo iniciales, los instrumentos de las encuestas y la primera versión del código de cálculo.
+- **Claude Code (Claude Opus 5.5):** lo utilicé el 16/12/2026 para integrar los datos de la votación, adaptar el código de cálculo a las votaciones válidas y al alcance de la primera versión, comprobar los cálculos, verificar los metadatos de las referencias e incorporarlas con BibTeX, incorporar en LaTeX mis textos con revisión ortográfica, corregir la compilación y actualizar esta documentación.
+- Los textos de contexto, fundamentación, interpretaciones, análisis comparativo, alcance y conclusiones, así como las decisiones de priorización, son míos. Revisé y aprobé cada cambio antes de publicarlo.

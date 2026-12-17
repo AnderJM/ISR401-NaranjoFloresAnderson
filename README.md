@@ -139,7 +139,7 @@ python scripts/calcular.py
 
 La salida esperada es `Must: 43/79 = 54.43%`, `Spearman (n=20): -0.336309`, `Votaciones válidas: P01, P07, P08 | puntos totales: 300` y `Alcance v1: incluido 17 requisitos, esfuerzo 68/79 = 86,08 %, aplazado 3 requisitos, esfuerzo 11/79 = 13,92 %`.
 
-El informe requiere **XeLaTeX**, la fuente **Latin Modern Roman** y los paquetes `fontspec`, `babel`, `geometry`, `longtable`, `array`, `booktabs`, `amsmath` y `hyperref`. La bibliografía se genera con **BibTeX** a partir de `referencias.bib`, con el estilo `IEEEtran`:
+El informe requiere **XeLaTeX**, la fuente **Latin Modern Roman** y los paquetes `fontspec`, `babel`, `geometry`, `longtable`, `array`, `booktabs`, `amsmath`, `caption` y `hyperref`. La bibliografía se genera con **BibTeX** a partir de `referencias.bib`, con el estilo `IEEEtran`:
 
 ```bash
 cd TA-TAR-02

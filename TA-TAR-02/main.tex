@@ -7,7 +7,6 @@
 \usepackage[hidelinks]{hyperref}
 \captionsetup{hypcap=false}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\newcommand{\pend}[1]{\textbf{Pendiente:} #1}
 \makeatletter\newcommand{\tabladatos}[1]{\@@input #1 }\makeatother % \input primitivo: admite \bottomrule tras el archivo
 \begin{document}
 \begin{center}
@@ -18,8 +17,7 @@ Facultad de Ciencias de la Computación -- Carrera de Ingeniería de Software\\[
 Anderson Jeampiere Naranjo Flores\\
 ISR-401 -- Cuarto nivel, paralelo A\\
 Docente: PhD. Gleiston Cicerón Guerrero Ulloa\\
-Dominio 20: Tienda de abarrotes: fiado, proveedores y caja\\
-\textbf{Borrador de apoyo -- pendiente de validación y autoría del estudiante}
+Dominio 20: Tienda de abarrotes: fiado, proveedores y caja
 \end{center}
 \section{Contexto y alcance}
 Actualmente, algunas tiendas de abarrotes llevan el control de sus ventas, fiados y compras a proveedores de manera manual, mientras que otras utilizan una computadora. Esto depende de la forma de trabajo de cada establecimiento.
@@ -41,14 +39,14 @@ La votación ponderada permite que los participantes distribuyan una cantidad li
 \subsection{Correlación de Spearman}
 Un resultado negativo indica que los órdenes de prioridad tienden a presentar una relación inversa~\cite{zar2014}. Algunos requisitos que consideramos importantes mediante MoSCoW pudieron recibir una menor cantidad de puntos en la votación y viceversa.
 \section{Catálogo y priorización MoSCoW}
-La tabla contiene propuestas iniciales, no decisiones validadas. Las unidades de esfuerzo son relativas; se deben revisar con el alcance y justificar la escala. M: Must, S: Should, C: Could, W: Won't en esta versión.
+La Tabla~\ref{tab:requisitos} presenta los 20 requisitos con su categoría MoSCoW y su esfuerzo relativo. M: Must, S: Should, C: Could, W: Won't en esta versión.
 {\small\begin{longtable}{|>{\raggedright\arraybackslash}p{1.25cm}|>{\raggedright\arraybackslash}p{6.1cm}|c|c|>{\raggedright\arraybackslash}p{4.2cm}|}
 \caption{Catálogo de requisitos y priorización MoSCoW}\label{tab:requisitos}\\ \hline
-ID & El sistema deberá (propuesta) & Cat. & Esf. & Justificación provisional \\ \hline\endfirsthead
-\hline ID & El sistema deberá (propuesta) & Cat. & Esf. & Justificación provisional \\ \hline\endhead
-\input{datos/requisitos.tex}
+ID & El sistema deberá & Cat. & Esf. & Justificación \\ \hline\endfirsthead
+\hline ID & El sistema deberá & Cat. & Esf. & Justificación \\ \hline\endhead
+\tabladatos{datos/requisitos.tex}
 \end{longtable}}
-El esfuerzo provisional Must es de 43 puntos sobre 79, equivalente al 54,43\,\%.
+El esfuerzo Must es de 43 puntos sobre 79, equivalente al 54,43\,\%.
 \[P_M=100\frac{\sum_{i\in M}e_i}{\sum_{i=1}^{20}e_i}\leq 60\%\]
 Considero adecuada la asignación de puntos de esfuerzo porque no todos los requisitos tienen la misma dificultad de implementación. Estos puntos representan el esfuerzo relativo de cada requisito y no las horas de desarrollo. También estoy conforme con los 20 requisitos, ya que considero que abarcan las principales necesidades del negocio.
 \section{Aplicación de Kano}
@@ -77,7 +75,7 @@ donde $R_j$ y $S_j$ son los rangos de MoSCoW y de la votación del requisito $j$
 
 El coeficiente de correlación de Spearman obtenido fue de $\input{datos/coeficiente_spearman.tex}$. Este resultado indica que las prioridades establecidas mediante MoSCoW y la votación ponderada presentan cierta tendencia a ser contrarias, aunque esta relación no es fuerte. Esto significa que existen diferencias entre los resultados, pero no necesariamente todas las prioridades son opuestas.
 \clearpage
-\subsection{Matriz de comparación para revisión}
+\subsection{Matriz de comparación}
 \begin{center}\captionof{table}{Comparación de MoSCoW, Kano y votación ponderada}\label{tab:matriz}
 \begin{tabular}{lccr}\toprule ID & MoSCoW & Kano & Rango voto\\\midrule
 RF-03 & M & O & 18\\ RF-04 & M & I & 18\\ RF-05 & M & O & 18\\ RF-07 & S & O & 13\\ RF-08 & S & M & 13\\ RF-10 & S & I & 13\\ RF-11 & M & O & 8\\ RF-12 & C & A & 8\\\bottomrule\end{tabular}\end{center}
@@ -94,7 +92,7 @@ Las diferencias entre las técnicas (Tabla~\ref{tab:matriz}) pudieron verse infl
 Respecto a las deudas con proveedores (RF-08), considero que este requisito debería incluirse en la primera versión, ya que permite al propietario llevar un mejor control de sus deudas y conocer cuánto dinero tiene pendiente de pagar. Aunque MoSCoW lo clasificó como Should, el modelo Kano lo identificó como una característica obligatoria (Tabla~\ref{tab:kano}).
 
 El resultado de la correlación de Spearman fue de $\input{datos/coeficiente_spearman.tex}$. Considero conveniente utilizar las tres técnicas en conjunto, ya que cada una permite conocer diferentes aspectos de los requisitos. De esta manera, se pueden tomar mejores decisiones considerando tanto las necesidades de los usuarios como las del negocio.
-\section{Propuesta de primera versión}
+\section{Priorización definitiva de los requisitos}
 Para la primera versión del sistema, considero necesario mantener todos los requisitos clasificados como Must (Tabla~\ref{tab:alcance}), debido a que son indispensables para su funcionamiento. Eliminar alguno de ellos podría afectar al sistema o dejar necesidades importantes del negocio sin resolver.
 
 Además, se considera necesario incluir el registro de proveedores, las compras, la consulta de deudas con proveedores y la actualización del inventario (RF-06, RF-07, RF-08 y RF-10). Estas funcionalidades se relacionan entre sí y permiten llevar un mejor control de los productos, las compras realizadas, las deudas y la mercancía disponible en la tienda.
