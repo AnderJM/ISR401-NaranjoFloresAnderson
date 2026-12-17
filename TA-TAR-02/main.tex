@@ -73,7 +73,9 @@ Los requisitos con igual total reciben el promedio de las posiciones que ocupan.
 \section{Comparación y correlación de Spearman}
 Se asigna orden M, S, C, W a MoSCoW; los empates reciben el promedio de sus posiciones. Para la votación se ordenan los totales de mayor a menor, también con rangos promedio. La correlación de Pearson de los rangos es:
 \[\rho=\frac{\sum_j(R_j-\bar R)(S_j-\bar S)}{\sqrt{\sum_j(R_j-\bar R)^2\sum_j(S_j-\bar S)^2}}=\input{datos/coeficiente_spearman.tex}\]
-donde $R_j$ y $S_j$ son los rangos de MoSCoW y de la votación del requisito $j$, con $n=20$. El coeficiente no representa una inferencia poblacional ni una validación de las prioridades. \pend{Interpretar el signo y la magnitud del coeficiente.}
+donde $R_j$ y $S_j$ son los rangos de MoSCoW y de la votación del requisito $j$, con $n=20$. El coeficiente no representa una inferencia poblacional ni una validación de las prioridades.
+
+El coeficiente de correlación de Spearman obtenido fue de $\input{datos/coeficiente_spearman.tex}$. Este resultado indica que las prioridades establecidas mediante MoSCoW y la votación ponderada presentan cierta tendencia a ser contrarias, aunque esta relación no es fuerte. Esto significa que existen diferencias entre los resultados, pero no necesariamente todas las prioridades son opuestas.
 \clearpage
 \subsection{Matriz de comparación para revisión}
 \begin{center}\captionof{table}{Comparación de MoSCoW, Kano y votación ponderada}\label{tab:matriz}
